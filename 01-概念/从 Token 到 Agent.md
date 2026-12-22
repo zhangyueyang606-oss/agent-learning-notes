@@ -250,10 +250,10 @@ python test.py
 
 给定提示 $x$，续写 $y_1,\ldots,y_t$ 的条件概率由逐步条件概率相乘得到。为了避免很多小数连乘导致数值下溢，常用对数概率相加。
 
-$$
-S_t = \sum_{i=1}^{t}\log P(y_i\mid x,y_{<i})
-    = S_{t-1}+\log P(y_t\mid x,y_{<t})
-$$
+```math
+S_t = \sum_{i=1}^{t}\log P(y_i \mid x,y_{\lt i})
+= S_{t-1}+\log P(y_t \mid x,y_{\lt t})
+```
 
 若模型给出的原始分数是 $z_j$，则 $\log p_j=z_j-\log\sum_k e^{z_k}$。同一个前缀下，归一化项相同。跨前缀比较时，这一项可能不同，所以直接累加原始 logits 和累加对数概率可能得到不同排序。
 
