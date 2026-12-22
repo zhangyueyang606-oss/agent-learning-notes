@@ -1,4 +1,4 @@
-# 从 Token 到 Agent：一次模型补全实验和一个 Python 工具
+# 从 Token 到 Agent：一次模型补全实验和一个 Python 工具 
 
 输入 `The Capital of France is`，屏幕上出现了 `Paris.`。第一次在 Python 里打印结果时，最显眼的却是一大段 HTML、几个看起来像标签的符号，以及一个 54.11 的总分。
 
