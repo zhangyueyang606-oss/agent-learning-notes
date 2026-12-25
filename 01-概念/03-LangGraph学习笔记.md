@@ -1072,6 +1072,26 @@ print(get_args(hints["return"]))  # ('node_2', 'node_3')
 
 参考 [Python Literal](https://docs.python.org/3/library/typing.html#typing.Literal) · [条件边 API](https://reference.langchain.com/python/langgraph/graph/state/StateGraph/add_conditional_edges)
 
+这里帮你彻底理清 `->` 后面到底能接什么。
+
+####  `->` 后面接的依然是“类型”，而不是“具体的值”
+在 Python 中，`->` 叫做**函数返回值类型注解（Return Type Annotation）**。它只是给程序员和静态检查工具（如 mypy、IDE）看的提示，**不会在运行时强制限制返回值**。
+
+你图中的 `Literal["pass", "fail"]` 确实不是普通的 `str`，但它依然是一个**类型对象**：
+*   `str` 表示：“返回值是任意字符串”。
+*   `Literal["pass", "fail"]` 表示：“返回值是一个**只能是 `"pass"` 或 `"fail"` 这两个具体字面量之一**的字符串”。
+
+所以 `"pass"` 和 `"fail"` 在这里不是“值”，而是被 `Literal` 包装成了**字面量类型（Literal Type）**。`Literal` 需要从 `typing` 模块导入：
+
+```python
+from typing import Literal
+
+def check_score(score: float) -> Literal["pass", "fail"]:
+    if score >= 60:
+        return "pass"
+    return "fail"
+```
+
 ## 8.3 为什么返回的是字符串？
 
 注意这里写的是 `return "node_2"`，而没有写 `return node_2(state)`。
